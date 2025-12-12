@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>WebSocket Test</h2>
+
+<input id="m" placeholder="Message">
+<button onclick="send()">Send</button>
+
+<pre id="log"></pre>
+
+<script>
+const ws = new WebSocket("ws://127.0.0.1:8000/ws");
+
+ws.onopen = () => log("CONNECTED");
+ws.onmessage = e => log("RECEIVED: " + e.data);
+ws.onerror = e => log("ERROR: " + e);
+ws.onclose = () => log("CLOSED");
+
+function send() {
+    ws.send(document.getElementById("m").value);
+}
+
+function log(text) {
+    document.getElementById("log").textContent += text + "\n";
+}
+</script>
+
+</body>
+</html>
