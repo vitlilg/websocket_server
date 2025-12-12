@@ -1,0 +1,5 @@
+.env
+app.log
+.git/*
+.idea/*
+__pycache__/*
